@@ -15,25 +15,26 @@
   opacity: 0.55;
 }
 
-.dom-preview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 280px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
-  transition: border-color cubic-bezier(0.32, 0.72, 0, 1) 0.2s;
-
-  &:hover {
-    border-color: #1677ff;
+@import 'mixin';
+.themeMixin({
+  :host {
+    .dom-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 280px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 10px;
+      transition: border-color cubic-bezier(0.32, 0.72, 0, 1) 0.2s;
+      background: @component-background;
+      &:hover {
+        border-color: @primary-color;
+      }
+    }
   }
+});
 
-  &:fullscreen,
-  &:full-screen {
-    border: none;
-    border-radius: 0;
-  }
-}
+
 
 .dom-preview-inner {
   display: flex;

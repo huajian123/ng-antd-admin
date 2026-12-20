@@ -107,4 +107,16 @@ export default {
     '**/.angular/**', // Angular 构建缓存目录
     'src/assets/**/*', // 忽略资源文件
   ],
+
+  // stylelint-less@4.2.2 无法识别 detached ruleset 调用（如 @rules()），
+  // 会在 mixin.less 中误报颜色和重复变量，仅针对该文件关闭这两条规则。
+  overrides: [
+    {
+      files: ['src/styles/themes/mixin.less'],
+      rules: {
+        'less/color-no-invalid-hex': null,
+        'less/no-duplicate-variables': null,
+      },
+    },
+  ],
 };
