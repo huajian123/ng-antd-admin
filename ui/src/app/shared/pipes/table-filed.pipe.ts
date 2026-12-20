@@ -13,6 +13,10 @@ function getByPath(obj: unknown, path: string, defaultVal: unknown = ''): unknow
   return result ?? defaultVal;
 }
 
+/**
+ * 读取表格行对象中的嵌套字段。
+ * 用法：row | tableFiledPipe:'user.address.city'，缺省值默认为空字符串。
+ */
 @Pipe({
   name: 'tableFiledPipe'
 })
