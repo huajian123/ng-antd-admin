@@ -7,7 +7,7 @@
       <div class="preview">
         <div class="card-grid">
           @for (item of visibleCards(); track item.label) {
-            <div class="stagger-card" [style.animation-delay]="$index * 80 + 'ms'" [style.background]="item.color">
+            <div class="stagger-card center" [style.animation-delay]="$index * 80 + 'ms'" [style.background]="item.color">
               {{ item.label }}
             </div>
           }
