@@ -37,6 +37,10 @@ const fnGetFile = function getFile(url: string, isBlob = false): Promise<NzSafeA
   });
 };
 
+/**
+ * 触发表单校验并展示错误。
+ * 返回值表示表单是否有效，不是“是否有错误”。
+ */
 const fnCheckForm = function checkForm(form: FormGroup): boolean {
   Object.keys(form.controls).forEach(key => {
     form.controls[key].markAsDirty();
@@ -59,6 +63,10 @@ const fnStopMouseEvent = function stopMouseEvent(e: MouseEvent): void {
 };
 
 // 获取路由复用缓存的key，为key+param的形式：login{name:xxx}
+/**
+ * 从路由树最深叶子节点生成复用 key。
+ * 路由复用策略关注最终激活组件，key 不能只取父级布局路由。
+ */
 const getDeepReuseStrategyKeyFn = function (route: ActivatedRouteSnapshot, needParams = true): string {
   let temp = route;
   while (temp.firstChild) {
@@ -68,6 +76,10 @@ const getDeepReuseStrategyKeyFn = function (route: ActivatedRouteSnapshot, needP
 };
 
 // 获取key，为key+param的形式：login{name:xxx}
+/**
+ * 生成“route.data.key + 参数”的复用 key。
+ * 参数不同则缓存不同；needParams=false 时用于判断是否是同一个基础路由。
+ */
 const fnGetReuseStrategyKeyFn = function getKey(route: ActivatedRouteSnapshot, needParams = true): string {
   const configKey = route.data['key'];
   if (!configKey) {
@@ -111,6 +123,7 @@ const fnGetBase64 = function getBase64(file: File): Promise<string | ArrayBuffer
   });
 };
 
+// 当前仅做 JSON 序列化，保留函数形状以便后续恢复 AES 加密。
 // todo https://stackoverflow.com/questions/78263714/the-package-crypto-wasnt-found-on-the-file-system-but-is-built-into-node
 // https://stackoverflow.com/questions/77918038/problem-while-ng-build-using-the-new-angular-17-application-builder
 // 加密
@@ -132,6 +145,7 @@ const fnDecrypt = function decrypt(word: NzSafeAny, keyStr: string): LockScreenF
 
 /*import {endOfDay, startOfDay} from 'date-fns';*/
 const fnStartOfDay = function StartOfDay(time: number): number {
+  /** 查询时间区间统一使用时间戳，避免后端和前端对日期字符串解析不一致。 */
   return startOfDay(time).getTime();
 };
 

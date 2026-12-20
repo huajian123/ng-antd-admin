@@ -13,6 +13,9 @@ import { NzSafeAny } from 'ng-zorro-antd/core/types';
 
 /**
  * 视图 Outlet 组件，取代 NgComponentOutlet 和 NgTemplateOutlet
+ *
+ * TemplateRef 走嵌入式视图 context；组件则把 context 展开到实例属性。
+ * 两者互斥，由 viewOutlet 的实际类型决定渲染方式。
  */
 @Directive({
   // eslint-disable-next-line @angular-eslint/directive-selector
@@ -42,6 +45,7 @@ export class ViewOutletDirective {
       viewContainerRef.clear();
       this.componentRef = undefined;
 
+      // clear 后短路返回，可处理 outlet 从组件/模板切换为 null 的卸载场景。
       if (!outlet) return;
 
       if (outlet instanceof TemplateRef) {
@@ -59,6 +63,7 @@ export class ViewOutletDirective {
   }
 
   private updateContext(instance: NzSafeAny, context: NzSafeAny): void {
+    // 组件没有模板 context 机制，这里按属性名直接赋值，并手动触发变更检测。
     Object.keys(context).forEach(key => {
       instance[key] = context[key];
     });

@@ -1,5 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
+/**
+ * 只做 1-10 的序号中文转换，超出范围返回空字符串。
+ */
 @Pipe({
   name: 'changNumberToChinese'
 })

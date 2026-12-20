@@ -17,6 +17,13 @@ export interface HttpCustomConfig {
 
 export type HttpQueryParams = Record<string, string | number | boolean | ReadonlyArray<string | number | boolean>>;
 
+/**
+ * 业务 HTTP 统一入口。
+ *
+ * `httpResource` 方法返回响应式资源，适合页面数据自动刷新；
+ * `Observable` 方法保留命令式调用，适合提交、删除等一次性操作。
+ * loading、成功提示和第三方 URL 开关都通过 HttpContext 传给拦截器。
+ */
 @Service()
 export class BaseHttpService {
   http = inject(HttpClient);
@@ -75,6 +82,7 @@ export class BaseHttpService {
   }
 
   private getUrl(path: string, config?: HttpCustomConfig): string {
+    // otherUrl 用于公共数据源等不受本项目 apiUrl 管理的地址。
     if (config?.otherUrl) {
       return path;
     }

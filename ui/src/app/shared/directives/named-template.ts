@@ -48,6 +48,8 @@ export class NamedTemplate<T> {
       if (name) {
         this.named.set(name);
       } else {
+        // named 属性没传值时，从 Angular 内部 localNames 取模板变量名。
+        // 该字段属于编译器实现，升级 Angular 时需要重点回归此处。
         const tplRef = this.template as NzSafeAny;
         // localNames为数组, 如果没有name则为null
         this.named.set(tplRef._declarationTContainer.localNames?.[0] ?? '');

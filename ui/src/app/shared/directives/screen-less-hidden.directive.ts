@@ -2,7 +2,9 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { DestroyRef, Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-/*屏幕宽度小于某个宽度时不显示的组件*/
+/**
+ * 媒体查询控制模板渲染：视口小于指定宽度时移除视图，恢复宽度后重新创建。
+ */
 @Directive({
   selector: '[appScreenLessHidden]'
 })
@@ -16,6 +18,7 @@ export class ScreenLessHiddenDirective {
 
   constructor() {
     effect(onCleanup => {
+      // input 变化时重建 BreakpointObserver 订阅，保证查询条件和配置同步。
       const query = `(max-width: ${this.appScreenLessHidden()})`;
       const sub = this.breakpointObserver
         .observe([query])

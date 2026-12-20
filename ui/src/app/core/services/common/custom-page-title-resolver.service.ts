@@ -5,6 +5,10 @@ import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 import { TranslateService } from '@ngx-translate/core';
 
+/**
+ * 路由标题策略：将 route data 中的 title key 翻译为浏览器标题。
+ * 同时记录最近一次路由快照，语言切换后可以立即重算当前标题。
+ */
 @Service({ autoProvided: false })
 export class CustomPageTitleResolverService extends TitleStrategy {
   readonly title = inject(Title);
@@ -15,6 +19,7 @@ export class CustomPageTitleResolverService extends TitleStrategy {
   constructor() {
     super();
     this.translate.onLangChange.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      // 标题 key 依赖当前路由，语言包加载完成后需要用旧快照重新翻译。
       if (this.lastRouterState) {
         this.updateTitle(this.lastRouterState);
       }

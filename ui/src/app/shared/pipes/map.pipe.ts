@@ -45,6 +45,12 @@ export interface MapItem {
   value: NzSafeAny;
 }
 
+/**
+ * 表格值格式化管道，语法为：value | map:'类型[:参数]'。
+ *
+ * date 类型走 DatePipe；其余类型从 MapSet 中按字典映射。
+ * transformMapToArray 则把同一份字典转成下拉框 options。
+ */
 @Pipe({
   name: 'map'
 })
@@ -54,6 +60,7 @@ export class MapPipe implements PipeTransform {
 
   static transformMapToArray(data: NzSafeAny, mapKeyType: MapKeyType = MapKeyType.Number): MapItem[] {
     return Object.keys(data || {}).map(key => {
+      // JavaScript 对象 key 会退化为字符串，这里按业务声明的类型还原。
       let value: NzSafeAny;
       switch (mapKeyType) {
         case MapKeyType.Number:
@@ -79,6 +86,7 @@ export class MapPipe implements PipeTransform {
     let param = '';
 
     if (arg.indexOf(':') !== -1) {
+      // 支持 map:'date:yyyy-MM-dd' 这种“类型 + 参数”的模板写法。
       type = arg.substring(0, arg.indexOf(':'));
       param = arg.substring(arg.indexOf(':') + 1, arg.length);
     }

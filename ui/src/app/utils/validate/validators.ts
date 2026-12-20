@@ -2,7 +2,10 @@ import { AbstractControl, ValidationErrors } from '@angular/forms';
 
 import { isDecimal, isIdCard, isInt, isMobile, isNum } from './validate';
 
-/** 一套日常验证器 */
+/**
+ * 将 validate.ts 的字符串校验包装为 Angular Reactive Forms validator。
+ * 返回 null 表示校验通过，返回 key 对象供模板读取错误状态。
+ */
 export class _Validators {
   /** 是否为数字 */
   static num(control: AbstractControl): ValidationErrors | null {

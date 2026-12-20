@@ -1,3 +1,8 @@
+/**
+ * 纯正则字符串校验集合。
+ * 不负责表单错误对象，表单适配统一在 validators.ts 中完成。
+ */
+
 /** 是否为数字 */
 export function isNum(value: string | number): boolean {
   return /^((-?\d+\.\d+)|(-?\d+)|(-?\.\d+))$/.test(value.toString());

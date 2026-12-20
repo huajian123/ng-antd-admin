@@ -13,6 +13,7 @@ function convertTreeToList(root: TreeNodeInterface): TreeNodeInterface[] {
     const node = stack.pop()!;
     visitNode(node, hashMap, array);
     if (node.children) {
+      // 逆序入栈，保证出栈遍历结果仍保持原 children 顺序。
       for (let i = node.children.length - 1; i >= 0; i--) {
         stack.push({ ...node.children[i], level: node.level! + 1, _checked: false, expand: false, parent: node });
       }
@@ -23,6 +24,7 @@ function convertTreeToList(root: TreeNodeInterface): TreeNodeInterface[] {
 }
 
 function visitNode(node: TreeNodeInterface, hashMap: Record<string, boolean>, array: TreeNodeInterface[]): void {
+  // 展开时可能得到重复父节点，hashMap 保证每个 id 只进入结果一次。
   if (!hashMap[node.id]) {
     hashMap[node.id] = true;
     array.push(node);
@@ -30,6 +32,10 @@ function visitNode(node: TreeNodeInterface, hashMap: Record<string, boolean>, ar
 }
 
 // 获取map形式的treeData,入参为dataList
+/**
+ * 将每棵根节点展开成“根 id -> 可见节点列表”的映射。
+ * TreeTable 只渲染当前展开路径上的节点，不直接处理完整树。
+ */
 const fnTreeDataToMap = function tableToTreeData(dataList: NzSafeAny[]): Record<string, TreeNodeInterface[]> {
   const mapOfExpandedData: Record<string, TreeNodeInterface[]> = {};
   dataList.forEach(item => {
@@ -59,7 +65,7 @@ const fnFlatDataHasParentToTree = function translateDataToTree(data: NzSafeAny[]
       children.forEach((current, index) => {
         //此时找到父节点对应的一个子节点
         if (current[fatherId] === parent.id) {
-          //对子节点数据进行深复制，这里只支持部分类型的数据深复制，对深复制不了解的童靴可以先去了解下深复制
+          // 对子节点数据进行深复制，这里只支持部分类型的数据深复制，避免递归过程修改原数组索引。
           const temp = JSON.parse(JSON.stringify(children));
           //让当前子节点从temp中移除，temp作为新的子节点数据，这里是为了让递归时，子节点的遍历次数更少，如果父子关系的层级越多，越有利
           temp.splice(index, 1);
@@ -95,7 +101,7 @@ const fnAddTreeDataGradeAndLeaf = function AddTreeDataGradeAndLeaf(array: NzSafe
   return recursive(array);
 };
 
-// 摊平的tree数据
+/** 将tree数据摊平为可见节点列表，常用于表格勾选和导出场景。 */
 const fnFlattenTreeDataByDataList = function flattenTreeData(dataList: NzSafeAny[]): TreeNodeInterface[] {
   const mapOfExpandedData: Record<string, TreeNodeInterface[]> = fnTreeDataToMap(dataList);
   return fnGetFlattenTreeDataByMap(mapOfExpandedData);

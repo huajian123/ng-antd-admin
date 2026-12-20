@@ -1,6 +1,10 @@
 import { isPlatformBrowser } from '@angular/common';
 import { inject, Service, PLATFORM_ID, DOCUMENT, signal } from '@angular/core';
 
+/**
+ * 浏览器全屏 API 的统一封装。
+ * 通过 signal 同步全屏状态，并屏蔽 SSR 环境和浏览器不支持全屏的情况。
+ */
 @Service()
 export class FullscreenService {
   private readonly isBrowser: boolean;
@@ -12,6 +16,7 @@ export class FullscreenService {
   constructor() {
     this.isBrowser = isPlatformBrowser(this.platformId);
     if (this.isBrowser) {
+      // 全屏可能由 ESC、浏览器控件或代码退出，统一监听 fullscreenchange 保持状态准确。
       this.doc.addEventListener('fullscreenchange', () => {
         this.isFullscreen.set(!!this.doc.fullscreenElement);
       });

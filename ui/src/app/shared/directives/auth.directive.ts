@@ -5,6 +5,10 @@ import { UserInfoStoreService } from '@store/common-store/userInfo-store.service
 @Directive({
   selector: '[appAuth]'
 })
+/**
+ * 结构型按钮权限指令。
+ * 权限码匹配时创建模板视图，否则清空容器，因此宿主元素不会留在 DOM 中。
+ */
 export class AuthDirective {
   readonly appAuth = input.required<string>();
 
@@ -20,6 +24,7 @@ export class AuthDirective {
 
   constructor() {
     effect(() => {
+      // effect 追踪 authCode 和输入权限码，权限变化后自动重建或移除视图。
       this.hasAuth() ? this.viewContainerRef.createEmbeddedView(this.templateRef) : this.viewContainerRef.clear();
     });
   }

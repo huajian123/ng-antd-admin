@@ -15,6 +15,9 @@ export interface LazyResult {
 
 /**
  * 延迟加载资源（js 或 css）服务
+ *
+ * `list` 记录 URL 是否已经插入 DOM，`cached` 保存上次加载结果；
+ * `change` 主要给需要监听第三方资源加载状态的组件使用。
  */
 @Service()
 export class LazyService {
@@ -42,6 +45,7 @@ export class LazyService {
 
     const promises: Array<Promise<LazyResult>> = [];
     paths.forEach(path => {
+      // 第三方库通常按扩展名区分脚本和样式，未识别扩展名按样式处理。
       if (path.endsWith('.js')) {
         promises.push(this.loadScript(path));
       } else {
@@ -57,6 +61,7 @@ export class LazyService {
 
   loadScript(path: string, innerContent?: string): Promise<LazyResult> {
     return new Promise(resolve => {
+      // 同一路径只允许插入一个 script，重复加载直接复用缓存结果。
       if (this.list[path] === true) {
         resolve({ ...this.cached[path], status: 'loading' });
         return;
@@ -77,7 +82,7 @@ export class LazyService {
         node.innerHTML = innerContent;
       }
       if (node.readyState) {
-        // IE
+        // 兼容IE旧浏览器的 readyState 加载事件。
         node.onreadystatechange = () => {
           if (node.readyState === 'loaded' || node.readyState === 'complete') {
             node.onreadystatechange = null;
@@ -106,6 +111,7 @@ export class LazyService {
 
   loadStyle(path: string, rel = 'stylesheet', innerContent?: string): Promise<LazyResult> {
     return new Promise(resolve => {
+      // link 没有 script 那样可靠的跨浏览器 load/error 事件，这里插入后视为完成。
       if (this.list[path] === true) {
         resolve(this.cached[path]);
         return;

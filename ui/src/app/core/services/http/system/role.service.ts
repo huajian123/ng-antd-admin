@@ -31,12 +31,14 @@ export interface PutPermissionParam {
 /*
  * 角色
  * */
+// 它适合作为新增、编辑、通用角色参数类型。比如新增角色时，确实还没有 id。
 export interface Role {
   id?: number;
   roleName: string;
   roleDesc?: string;
 }
 
+// RoleListItem 拥有 Role 的所有字段，但额外要求 id 必须存在，
 export type RoleListItem = Role & { id: number };
 
 @Service()

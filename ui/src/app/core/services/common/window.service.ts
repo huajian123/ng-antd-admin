@@ -5,7 +5,11 @@ const WINDOW_TOKEN = new InjectionToken<Window>('A reference to the window objec
   factory: () => window
 });
 
-/*window对象封装服务*/
+/**
+ * 浏览器 window 能力的薄封装。
+ * 所有 localStorage、sessionStorage、alert、confirm 调用都集中在这里，
+ * 让 SSR 或测试环境可以安全地跳过浏览器专属 API。
+ */
 @Service()
 export class WindowService {
   private readonly isBrowser: boolean;
