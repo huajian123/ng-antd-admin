@@ -26,6 +26,6 @@
     <app-ant-table [tableConfig]="returnTableConfig2" [tableData]="returnDataList"></app-ant-table>
   </nz-card>
 </div>
-<ng-template #returnProductTpl let-num="num">
+<ng-template #returnProductTpl [appTypedTableItem]="returnDataList" let-num="num">
   <span class="operate-text">{{ num }}</span>
 </ng-template>

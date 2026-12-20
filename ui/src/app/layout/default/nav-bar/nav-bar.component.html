@@ -9,7 +9,7 @@
     [nzTheme]="isMixinMode() && isOverMode() === false && $isNightTheme() === false ? 'light' : isMixinMode() && $isNightTheme() ? 'dark' : themesOptions().theme"
   >
     <ng-container *ngTemplateOutlet="menuTpl; context: { $implicit: isMixinLeft() ? leftMenuArray() : menus() }"></ng-container>
-    <ng-template #menuTpl let-menus>
+    <ng-template #menuTpl [appTypedCollection]="isMixinLeft() ? leftMenuArray() : menus()" let-menus>
       @for (menu of menus; track menu.path) {
         <!--权限1-->
         <ng-container *appAuth="menu.code">

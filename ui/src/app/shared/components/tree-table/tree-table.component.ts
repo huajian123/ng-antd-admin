@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, OnChanges, SimpleChanges, input, InputSignal, output, computed, linkedSignal, signal } from '@angular/core';
 
 import { AntTableConfig, SortFile, TableHeader } from '@shared/components/ant-table/ant-table.component';
+import { PaginationTotalTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnGetFlattenTreeDataByMap, fnTreeDataToMap } from '@utils/treeTableTools';
 
 import { NzSafeAny } from 'ng-zorro-antd/core/types';
@@ -34,7 +35,7 @@ export abstract class AntTreeTableComponentToken {
   styleUrl: './tree-table.component.less',
   providers: [{ provide: AntTreeTableComponentToken, useExisting: TreeTableComponent }],
 
-  imports: [NzTableModule, NzResizableModule, NgTemplateOutlet, MapPipe, TableFiledPipe]
+  imports: [NzTableModule, NzResizableModule, NgTemplateOutlet, MapPipe, TableFiledPipe, PaginationTotalTemplateDirective]
 })
 export class TreeTableComponent implements OnChanges {
   allChecked = false;

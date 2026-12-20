@@ -7,6 +7,7 @@ import { ValidatorsService } from '@core/services/validators/validators.service'
 import { User } from '@services/system/account.service';
 import { DeptService } from '@services/system/dept.service';
 import { RoleService } from '@services/system/role.service';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 import { fnAddTreeDataGradeAndLeaf, fnFlatDataHasParentToTree } from '@utils/treeTableTools';
 import { BasicConfirmModalComponent } from '@widget/base-modal';
@@ -26,7 +27,7 @@ import { NzTreeSelectModule } from 'ng-zorro-antd/tree-select';
   selector: 'app-account-modal',
   templateUrl: './account-modal.component.html',
 
-  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzRadioModule, NzSwitchModule, NzTreeSelectModule, NzSelectModule]
+  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzRadioModule, NzSwitchModule, NzTreeSelectModule, NzSelectModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class AccountModalComponent extends BasicConfirmModalComponent implements OnInit {
   addEditForm!: FormGroup;

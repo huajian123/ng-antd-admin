@@ -3,6 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor, FormBuilder, FormGroup, NG_VALUE_ACCESSOR, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 
 import { NzSafeAny } from 'ng-zorro-antd/core/types';
@@ -32,7 +33,7 @@ const EXE_COUNTER_VALUE_ACCESSOR = {
   styleUrl: './warehouse-manage-form.component.less',
 
   providers: [EXE_COUNTER_VALUE_ACCESSOR],
-  imports: [FormsModule, ReactiveFormsModule, NzGridModule, NzFormModule, NzInputModule]
+  imports: [FormsModule, ReactiveFormsModule, NzGridModule, NzFormModule, NzInputModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class WarehouseManageFormComponent implements OnInit, ControlValueAccessor {
   private fb = inject(FormBuilder);

@@ -3,6 +3,7 @@ import { Component, OnInit, TemplateRef, viewChild } from '@angular/core';
 import { AntTableConfig, AntTableComponent } from '@shared/components/ant-table/ant-table.component';
 import { PageHeaderType, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { WaterMarkComponent } from '@shared/components/water-mark/water-mark.component';
+import { TypedTableItemTemplateDirective } from '@shared/directives/typed-template.directive';
 
 import { NzCardModule } from 'ng-zorro-antd/card';
 import { NzSafeAny } from 'ng-zorro-antd/core/types';
@@ -22,7 +23,7 @@ interface ReturnObj {
   selector: 'app-base-detail',
   templateUrl: './base-detail.component.html',
 
-  imports: [PageHeaderComponent, NzCardModule, WaterMarkComponent, NzDescriptionsModule, NzDividerModule, AntTableComponent]
+  imports: [PageHeaderComponent, NzCardModule, WaterMarkComponent, NzDescriptionsModule, NzDividerModule, AntTableComponent, TypedTableItemTemplateDirective]
 })
 export class BaseDetailComponent implements OnInit {
   readonly returnProductTpl = viewChild.required<TemplateRef<NzSafeAny>>('returnProductTpl');

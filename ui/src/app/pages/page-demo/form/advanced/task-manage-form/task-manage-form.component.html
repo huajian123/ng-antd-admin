@@ -39,7 +39,7 @@
     </nz-form-item>
   </div>
 </ng-container>
-<ng-template #combineTpl let-control>
+<ng-template #combineTpl let-control appReactiveFormControlError>
   @if (control.hasError('message')) {
     {{ control.errors.message }}
   }

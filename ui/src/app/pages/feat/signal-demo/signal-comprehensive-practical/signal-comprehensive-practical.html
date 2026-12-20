@@ -15,7 +15,7 @@
           </div>
         } @else {
           <nz-list nzItemLayout="horizontal" [nzDataSource]="filteredProducts()" [nzRenderItem]="productItem">
-            <ng-template #productItem let-product>
+            <ng-template #productItem [appTypedImplicitItem]="filteredProducts()" let-product>
               <nz-list-item [nzActions]="[addAction]">
                 <ng-template #addAction>
                   @if (quantityFor(product.id) > 0) {
@@ -62,7 +62,7 @@
           <nz-empty nzNotFoundContent="购物车为空" />
         } @else {
           <nz-list [nzDataSource]="cart()" [nzRenderItem]="cartItem">
-            <ng-template #cartItem let-item>
+            <ng-template #cartItem [appTypedImplicitItem]="cart()" let-item>
               <nz-list-item [nzActions]="[removeAction]">
                 <ng-template #removeAction>
                   <span class="remove-btn" (click)="removeFromCart(item.productId)">删除</span>

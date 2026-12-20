@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } 
 import { Observable, of } from 'rxjs';
 
 import { Dept } from '@services/system/dept.service';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 import { BasicConfirmModalComponent } from '@widget/base-modal';
 
@@ -18,7 +19,7 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
   selector: 'app-dept-manage-modal',
   templateUrl: './dept-manage-modal.component.html',
 
-  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzRadioModule, NzInputNumberComponent]
+  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzRadioModule, NzInputNumberComponent, ReactiveFormControlErrorTemplateDirective]
 })
 export class DeptManageModalComponent extends BasicConfirmModalComponent implements OnInit {
   override modalRef = inject(NzModalRef);

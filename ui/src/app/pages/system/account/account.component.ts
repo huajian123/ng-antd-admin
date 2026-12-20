@@ -10,6 +10,7 @@ import { AntTableConfig, AntTableComponent } from '@shared/components/ant-table/
 import { CardTableWrapComponent } from '@shared/components/card-table-wrap/card-table-wrap.component';
 import { PageHeaderType, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { AuthDirective } from '@shared/directives/auth.directive';
+import { TypedTableItemTemplateDirective } from '@shared/directives/typed-template.directive';
 import { MapKeyType, MapPipe, MapSet } from '@shared/pipes/map.pipe';
 import { ModalBtnStatus } from '@widget/base-modal';
 import { AccountModalService } from '@widget/biz-widget/system/account-modal/account-modal.service';
@@ -53,7 +54,8 @@ interface SearchParam {
     CardTableWrapComponent,
     AntTableComponent,
     NzSwitchModule,
-    AuthDirective
+    AuthDirective,
+    TypedTableItemTemplateDirective
   ]
 })
 export class AccountComponent implements OnInit {

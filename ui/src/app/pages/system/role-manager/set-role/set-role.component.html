@@ -19,7 +19,7 @@
           <div class="m-0 p-0" nz-result-content>
             <ng-container *ngTemplateOutlet="permissionTpl; context: { $implicit: permission.children, isOpen: permission.isOpen }"></ng-container>
           </div>
-          <ng-template #permissionTpl let-childPermissionArray let-isOpen="isOpen">
+          <ng-template #permissionTpl appPermission let-childPermissionArray let-isOpen="isOpen">
             @if (isOpen) {
               @for (childPermission of childPermissionArray; track childPermission; let first = $first) {
                 @if (childPermission.menuType === 'C') {

@@ -4,6 +4,7 @@ import { Observable, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 import { LoginService } from '@core/services/http/login/login.service';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 
 import { NzSafeAny } from 'ng-zorro-antd/core/types';
@@ -18,7 +19,7 @@ import { BasicConfirmModalComponent } from '../../base-modal';
   selector: 'app-login-modal',
   templateUrl: './login-modal.component.html',
 
-  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule]
+  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class LoginModalComponent extends BasicConfirmModalComponent implements OnInit {
   loginModalForm!: FormGroup;

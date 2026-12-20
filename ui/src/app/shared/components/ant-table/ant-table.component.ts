@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, InputSignal, linkedSignal, OnChanges, output, SimpleChanges, TemplateRef, signal } from '@angular/core';
 
 import { ContextPipePipe } from '@shared/components/ant-table/context-pipe.pipe';
+import { PaginationTotalTemplateDirective } from '@shared/directives/typed-template.directive';
 
 import { NzSafeAny } from 'ng-zorro-antd/core/types';
 import { NzResizableModule, NzResizeEvent } from 'ng-zorro-antd/resizable';
@@ -60,7 +61,7 @@ export interface SortFile {
   styleUrl: './ant-table.component.less',
   providers: [{ provide: AntTableComponentToken, useExisting: AntTableComponent }],
 
-  imports: [NzTableModule, NzResizableModule, NgTemplateOutlet, MapPipe, TableFiledPipe, ContextPipePipe]
+  imports: [NzTableModule, NzResizableModule, NgTemplateOutlet, MapPipe, TableFiledPipe, ContextPipePipe, PaginationTotalTemplateDirective]
 })
 export class AntTableComponent implements OnChanges {
   // 从业务组件中传入的缓存的已经选中的checkbox数据数组

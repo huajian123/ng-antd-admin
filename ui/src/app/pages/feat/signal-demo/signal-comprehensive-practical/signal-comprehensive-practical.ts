@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 
 import { PageHeaderComponent, PageHeaderType } from '@shared/components/page-header/page-header.component';
+import { TypedImplicitItemTemplateDirective } from '@shared/directives/typed-template.directive';
 
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -57,7 +58,8 @@ const MOCK_PRODUCTS: Product[] = [
     NzBadgeModule,
     NzStatisticModule,
     NzListModule,
-    NzIconModule
+    NzIconModule,
+    TypedImplicitItemTemplateDirective
   ],
   templateUrl: './signal-comprehensive-practical.html',
 

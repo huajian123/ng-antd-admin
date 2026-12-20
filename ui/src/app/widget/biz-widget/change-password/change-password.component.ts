@@ -3,6 +3,7 @@ import { FormControl, NonNullableFormBuilder, Validators, FormsModule, ReactiveF
 import { Observable, of } from 'rxjs';
 
 import { PasswordStrengthMeterComponent } from '@shared/biz-components/password-strength-meter/password-strength-meter.component';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 import { BasicConfirmModalComponent } from '@widget/base-modal';
 
@@ -18,7 +19,7 @@ import { NzModalRef } from 'ng-zorro-antd/modal';
   selector: 'app-change-password',
   templateUrl: './change-password.component.html',
 
-  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzButtonModule, PasswordStrengthMeterComponent, NzIconModule]
+  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzButtonModule, PasswordStrengthMeterComponent, NzIconModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class ChangePasswordComponent extends BasicConfirmModalComponent {
   private fb = inject(NonNullableFormBuilder);

@@ -10,6 +10,7 @@ import { LockedKey, salt } from '@config/constant';
 import { LoginInOutService } from '@core/services/common/login-in-out.service';
 import { WindowService } from '@core/services/common/window.service';
 import { TranslatePipe } from '@ngx-translate/core';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { LockScreenStoreService } from '@store/common-store/lock-screen-store.service';
 import { fnCheckForm, fnEncrypt } from '@utils/tools';
 import { getDay } from 'date-fns';
@@ -28,7 +29,7 @@ import { NzInputModule } from 'ng-zorro-antd/input';
   templateUrl: './lock-screen.component.html',
   styleUrl: './lock-screen.component.less',
 
-  imports: [NzIconModule, NzButtonModule, NzGridModule, NzAvatarModule, FormsModule, NzFormModule, ReactiveFormsModule, NzInputModule, AsyncPipe, DatePipe, TranslatePipe]
+  imports: [NzIconModule, NzButtonModule, NzGridModule, NzAvatarModule, FormsModule, NzFormModule, ReactiveFormsModule, NzInputModule, AsyncPipe, DatePipe, TranslatePipe, ReactiveFormControlErrorTemplateDirective]
 })
 export class LockScreenComponent implements OnInit {
   public showUnlock = false;

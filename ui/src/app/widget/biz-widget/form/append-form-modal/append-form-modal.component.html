@@ -43,7 +43,7 @@
     </nz-form-control>
   </nz-form-item>
 </form>
-<ng-template #combineTpl let-control>
+<ng-template #combineTpl let-control appReactiveFormControlError>
   @if (control.hasError('message')) {
     {{ control.errors.message }}
   }
@@ -51,4 +51,4 @@
     必填项
   }
 </ng-template>
-<ng-template #tagPlaceHolder let-selectedList>以及更多{{ selectedList.length }}人</ng-template>
+<ng-template #tagPlaceHolder appSelectedList let-selectedList>以及更多{{ selectedList.length }}人</ng-template>

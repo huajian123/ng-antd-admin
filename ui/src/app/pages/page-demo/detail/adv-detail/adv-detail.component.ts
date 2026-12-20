@@ -6,6 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AntTableConfig, AntTableComponent } from '@shared/components/ant-table/ant-table.component';
 import { PageHeaderType, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { WaterMarkComponent } from '@shared/components/water-mark/water-mark.component';
+import { ProgressTemplateDirective, TypedTableItemTemplateDirective } from '@shared/directives/typed-template.directive';
 
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -65,7 +66,9 @@ enum TabEnum {
     NzTooltipModule,
     NzDividerModule,
     NzEmptyModule,
-    AntTableComponent
+    AntTableComponent,
+    TypedTableItemTemplateDirective,
+    ProgressTemplateDirective
   ]
 })
 export class AdvDetailComponent implements OnInit {

@@ -20,7 +20,7 @@
   (nzPageIndexChange)="onPageIndexChange($event)"
   (nzPageSizeChange)="onPageSizeChange($event)"
 >
-  <ng-template #rangeTemplate let-range="range" let-total>{{ range[0] }}-{{ range[1] }} 共 {{ total }} 条</ng-template>
+  <ng-template #rangeTemplate appPaginationTotal let-range="range" let-total>{{ range[0] }}-{{ range[1] }} 共 {{ total }} 条</ng-template>
   <thead>
     <tr>
       @if (tableConfig.showCheckbox) {

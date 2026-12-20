@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { ValidatorsService } from '@core/services/validators/validators.service';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
@@ -22,7 +23,7 @@ import { NzUploadChangeParam, NzUploadModule } from 'ng-zorro-antd/upload';
   templateUrl: './base.component.html',
   styleUrl: './base.component.less',
 
-  imports: [NzGridModule, FormsModule, NzFormModule, ReactiveFormsModule, NzInputModule, NzSelectModule, NzButtonModule, NzWaveModule, NzAvatarModule, NzUploadModule, NzIconModule]
+  imports: [NzGridModule, FormsModule, NzFormModule, ReactiveFormsModule, NzInputModule, NzSelectModule, NzButtonModule, NzWaveModule, NzAvatarModule, NzUploadModule, NzIconModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class BaseComponent implements OnInit {
   readonly data = input.required<{

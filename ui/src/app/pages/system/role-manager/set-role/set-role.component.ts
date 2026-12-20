@@ -9,6 +9,7 @@ import { MenusService } from '@services/system/menus.service';
 import { PutPermissionParam, RoleService } from '@services/system/role.service';
 import { FooterSubmitComponent } from '@shared/components/footer-submit/footer-submit.component';
 import { PageHeaderType, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
+import { PermissionTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnAddTreeDataGradeAndLeaf, fnFlatDataHasParentToTree, fnFlattenTreeDataByDataList } from '@utils/treeTableTools';
 
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -27,7 +28,7 @@ import { NzResultModule } from 'ng-zorro-antd/result';
   styleUrl: './set-role.component.less',
 
   encapsulation: ViewEncapsulation.None,
-  imports: [PageHeaderComponent, NzCardModule, NzCheckboxModule, FormsModule, NzIconModule, NzButtonModule, NzDividerModule, NzResultModule, NgTemplateOutlet, FooterSubmitComponent, NzWaveModule]
+  imports: [PageHeaderComponent, NzCardModule, NzCheckboxModule, FormsModule, NzIconModule, NzButtonModule, NzDividerModule, NzResultModule, NgTemplateOutlet, FooterSubmitComponent, NzWaveModule, PermissionTemplateDirective]
 })
 export class SetRoleComponent implements OnInit {
   pageHeaderInfo = signal<Partial<PageHeaderType>>({

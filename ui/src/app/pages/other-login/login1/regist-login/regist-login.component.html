@@ -52,7 +52,7 @@
             />
             <i nz-icon nzInputSuffix [nzType]="compirePasswordVisible ? 'eye-invisible' : 'eye'" (click)="compirePasswordVisible = !compirePasswordVisible"></i>
           </nz-input-wrapper>
-          <ng-template #errorTpl let-control>
+          <ng-template #errorTpl let-control appReactiveFormControlError>
             @if (control.hasError('required')) {
               Please confirm your password!
             }

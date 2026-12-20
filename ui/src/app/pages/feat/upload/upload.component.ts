@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators, FormsModule, ReactiveFormsModule } 
 
 import { environment } from '@env/environment';
 import { PageHeaderType, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -18,7 +19,7 @@ import { NzUploadChangeParam, NzUploadFile, NzUploadModule } from 'ng-zorro-antd
   templateUrl: './upload.component.html',
   styleUrl: './upload.component.less',
 
-  imports: [PageHeaderComponent, NzCardModule, NzUploadModule, NzButtonModule, NzIconModule, FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule]
+  imports: [PageHeaderComponent, NzCardModule, NzUploadModule, NzButtonModule, NzIconModule, FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class UploadComponent implements OnInit {
   pageHeaderInfo: Partial<PageHeaderType> = {

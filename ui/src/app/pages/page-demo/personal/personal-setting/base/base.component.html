@@ -90,7 +90,7 @@
     </div>
   </div>
 </div>
-<ng-template #combineTpl let-control>
+    <ng-template #combineTpl let-control appReactiveFormControlError>
   @if (control.hasError('message')) {
     {{ control.errors.message }}
   }

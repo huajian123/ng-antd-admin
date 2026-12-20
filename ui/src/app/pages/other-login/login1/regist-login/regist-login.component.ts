@@ -3,6 +3,7 @@ import { FormBuilder, FormControl, FormGroup, Validators, FormsModule, ReactiveF
 
 import { LoginType } from '@app/pages/other-login/login1/login1.component';
 import { PasswordStrengthMeterComponent } from '@shared/biz-components/password-strength-meter/password-strength-meter.component';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { Login1StoreService } from '@store/biz-store-service/other-login/login1-store.service';
 import { EquipmentWidth, WindowsWidthService } from '@store/common-store/windows-width.service';
 
@@ -20,7 +21,7 @@ import { NzInputModule } from 'ng-zorro-antd/input';
   templateUrl: './regist-login.component.html',
   styleUrl: './regist-login.component.less',
 
-  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzButtonModule, NzWaveModule, PasswordStrengthMeterComponent, NzIconModule, NzCheckboxModule]
+  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzButtonModule, NzWaveModule, PasswordStrengthMeterComponent, NzIconModule, NzCheckboxModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class RegistLoginComponent implements OnInit {
   validateForm!: FormGroup;

@@ -4,11 +4,12 @@ import { form, FormField } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 
 import { ActionCode } from '@app/config/actionCode';
-import { Role, RoleService } from '@services/system/role.service';
+import { Role, RoleListItem, RoleService } from '@services/system/role.service';
 import { AntTableConfig, AntTableComponent } from '@shared/components/ant-table/ant-table.component';
 import { CardTableWrapComponent } from '@shared/components/card-table-wrap/card-table-wrap.component';
 import { PageHeaderType, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { AuthDirective } from '@shared/directives/auth.directive';
+import { TypedTableItemTemplateDirective } from '@shared/directives/typed-template.directive';
 import { ModalBtnStatus } from '@widget/base-modal';
 import { RoleManageModalService } from '@widget/biz-widget/system/role-manage-modal/role-manage-modal.service';
 
@@ -47,7 +48,8 @@ const DEFAULT_SEARCH_PARAM: SearchParam = {
     NzIconModule,
     CardTableWrapComponent,
     AntTableComponent,
-    AuthDirective
+    AuthDirective,
+    TypedTableItemTemplateDirective
   ]
 })
 export class RoleManageComponent implements OnInit {
@@ -82,7 +84,7 @@ export class RoleManageComponent implements OnInit {
     if (this.roleResource.hasValue()) {
       return [...this.roleResource.value().list];
     }
-    return [] as Role[];
+    return [] as RoleListItem[];
   });
 
   tableConfig = signal<AntTableConfig>({ headers: [], total: 0, showCheckbox: false, loading: false, pageSize: 10, pageIndex: 1 });

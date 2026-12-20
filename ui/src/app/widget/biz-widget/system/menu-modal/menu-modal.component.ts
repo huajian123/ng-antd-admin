@@ -4,6 +4,7 @@ import { Observable, of } from 'rxjs';
 
 import { MenuListObj } from '@services/system/menus.service';
 import { IconSelComponent } from '@shared/biz-components/icon-sel/icon-sel.component';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { fnCheckForm } from '@utils/tools';
 import { BasicConfirmModalComponent } from '@widget/base-modal';
 
@@ -24,7 +25,7 @@ type menuType = 'C' | 'F';
   selector: 'app-menu-modal',
   templateUrl: './menu-modal.component.html',
 
-  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzRadioModule, NzButtonModule, IconSelComponent, NzInputNumberModule, NzSwitchModule]
+  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzRadioModule, NzButtonModule, IconSelComponent, NzInputNumberModule, NzSwitchModule, ReactiveFormControlErrorTemplateDirective]
 })
 export class MenuModalComponent extends BasicConfirmModalComponent implements OnInit {
   validateForm!: FormGroup;

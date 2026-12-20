@@ -37,12 +37,14 @@ export interface Role {
   roleDesc?: string;
 }
 
+export type RoleListItem = Role & { id: number };
+
 @Service()
 export class RoleService {
   http = inject(BaseHttpService);
 
-  getRolesResource(param: () => SearchCommonVO<Role>): HttpResourceRef<PageInfo<Role>> {
-    return this.http.postResource<PageInfo<Role>>('/role/list', param, { showLoading: true, loadingText: '请求中' });
+  getRolesResource(param: () => SearchCommonVO<Role>): HttpResourceRef<PageInfo<RoleListItem>> {
+    return this.http.postResource<PageInfo<RoleListItem>>('/role/list', param, { showLoading: true, loadingText: '请求中' });
   }
 
   public getPermissionById(id: string): Observable<string[]> {

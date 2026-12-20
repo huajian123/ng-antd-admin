@@ -69,7 +69,7 @@
         <a class="operate-text">催一下</a>
       </div>
     </ng-template>
-    <ng-template #progressTemplate let-dot let-index="index" let-status="status">
+    <ng-template #progressTemplate appProgress let-dot let-index="index" let-status="status">
       <span nz-popover style="margin-left: -100%" [nzPopoverContent]="trialPopTpl">
         <ng-template [ngTemplateOutlet]="dot"></ng-template>
       </span>
@@ -143,7 +143,7 @@
   </nz-card>
 </div>
 
-<ng-template #highLightTpl let-code="code">
+<ng-template #highLightTpl [appTypedTableItem]="returnDataList" let-code="code">
   <nz-badge nzStatus="processing" nzText="成功"></nz-badge>
   并且{{ code }}
 </ng-template>

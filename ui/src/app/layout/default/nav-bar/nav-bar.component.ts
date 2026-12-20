@@ -8,6 +8,7 @@ import { TabService } from '@core/services/common/tab.service';
 import { Menu } from '@core/services/types';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthDirective } from '@shared/directives/auth.directive';
+import { TypedCollectionTemplateDirective } from '@shared/directives/typed-template.directive';
 import { MenuStoreService } from '@store/common-store/menu-store.service';
 import { SplitNavStoreService } from '@store/common-store/split-nav-store.service';
 import { ThemeService } from '@store/common-store/theme.service';
@@ -23,7 +24,7 @@ import { NzMenuModule } from 'ng-zorro-antd/menu';
 @Component({
   selector: 'app-nav-bar',
   templateUrl: './nav-bar.component.html',
-  imports: [NzMenuModule, NzNoAnimationDirective, NgTemplateOutlet, NzButtonModule, NzIconModule, RouterLink, AuthDirective, TranslatePipe]
+  imports: [NzMenuModule, NzNoAnimationDirective, NgTemplateOutlet, NzButtonModule, NzIconModule, RouterLink, AuthDirective, TypedCollectionTemplateDirective, TranslatePipe]
 })
 export class NavBarComponent implements OnInit {
   readonly isMixinHead = input(false, { transform: booleanAttribute }); // 是混合模式顶部导航

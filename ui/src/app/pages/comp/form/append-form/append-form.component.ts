@@ -4,6 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormArray, FormBuilder, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { PageHeaderType, PageHeaderComponent } from '@shared/components/page-header/page-header.component';
+import { ReactiveFormControlErrorTemplateDirective } from '@shared/directives/typed-template.directive';
 import { ModalBtnStatus } from '@widget/base-modal';
 import { AppendFormModalService } from '@widget/biz-widget/form/append-form-modal/append-form-modal.service';
 
@@ -91,7 +92,8 @@ export enum TaskStateSearchCheckPeriodEnum {
     NzPaginationModule,
     DatePipe,
     NzFormModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ReactiveFormControlErrorTemplateDirective
   ]
 })
 export class AppendFormComponent implements OnInit {
