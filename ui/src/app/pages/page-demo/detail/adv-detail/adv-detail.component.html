@@ -143,7 +143,7 @@
   </nz-card>
 </div>
 
-<ng-template #highLightTpl [appTypedTableItem]="returnDataList" let-code="code">
+<ng-template #highLightTpl let-code="code" [appTypedTableItem]="returnDataList">
   <nz-badge nzStatus="processing" nzText="成功"></nz-badge>
   并且{{ code }}
 </ng-template>

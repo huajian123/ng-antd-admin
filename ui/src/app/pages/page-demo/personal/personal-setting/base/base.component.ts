@@ -23,7 +23,20 @@ import { NzUploadChangeParam, NzUploadModule } from 'ng-zorro-antd/upload';
   templateUrl: './base.component.html',
   styleUrl: './base.component.less',
 
-  imports: [NzGridModule, FormsModule, NzFormModule, ReactiveFormsModule, NzInputModule, NzSelectModule, NzButtonModule, NzWaveModule, NzAvatarModule, NzUploadModule, NzIconModule, ReactiveFormControlErrorTemplateDirective]
+  imports: [
+    NzGridModule,
+    FormsModule,
+    NzFormModule,
+    ReactiveFormsModule,
+    NzInputModule,
+    NzSelectModule,
+    NzButtonModule,
+    NzWaveModule,
+    NzAvatarModule,
+    NzUploadModule,
+    NzIconModule,
+    ReactiveFormControlErrorTemplateDirective
+  ]
 })
 export class BaseComponent implements OnInit {
   readonly data = input.required<{

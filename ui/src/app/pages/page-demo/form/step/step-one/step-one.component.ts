@@ -25,7 +25,7 @@ import { NzTypographyModule } from 'ng-zorro-antd/typography';
 
   imports: [FormField, NzFormModule, NzGridModule, NzSelectModule, NzButtonModule, NzInputModule, NzWaveModule, NzDividerModule, NzTypographyModule]
 })
-export class StepOneComponent{
+export class StepOneComponent {
   stepDirection: InputSignal<'horizontal' | 'vertical'> = input<'horizontal' | 'vertical'>('horizontal');
   readonly next = output<void>();
 

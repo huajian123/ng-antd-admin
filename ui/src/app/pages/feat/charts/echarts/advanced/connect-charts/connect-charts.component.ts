@@ -6,6 +6,4 @@ import { Component } from '@angular/core';
   styles: [],
   imports: []
 })
-export class ConnectChartsComponent  {
-
-}
+export class ConnectChartsComponent {}

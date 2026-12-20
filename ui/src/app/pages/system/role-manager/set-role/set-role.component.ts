@@ -28,7 +28,20 @@ import { NzResultModule } from 'ng-zorro-antd/result';
   styleUrl: './set-role.component.less',
 
   encapsulation: ViewEncapsulation.None,
-  imports: [PageHeaderComponent, NzCardModule, NzCheckboxModule, FormsModule, NzIconModule, NzButtonModule, NzDividerModule, NzResultModule, NgTemplateOutlet, FooterSubmitComponent, NzWaveModule, PermissionTemplateDirective]
+  imports: [
+    PageHeaderComponent,
+    NzCardModule,
+    NzCheckboxModule,
+    FormsModule,
+    NzIconModule,
+    NzButtonModule,
+    NzDividerModule,
+    NzResultModule,
+    NgTemplateOutlet,
+    FooterSubmitComponent,
+    NzWaveModule,
+    PermissionTemplateDirective
+  ]
 })
 export class SetRoleComponent implements OnInit {
   pageHeaderInfo = signal<Partial<PageHeaderType>>({

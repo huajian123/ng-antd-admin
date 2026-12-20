@@ -136,10 +136,7 @@ export class PaginationTotalTemplateDirective {
 export class TypedImplicitItemTemplateDirective<T> {
   readonly appTypedImplicitItem = input.required<T[]>();
 
-  static ngTemplateContextGuard<T>(
-    dir: TypedImplicitItemTemplateDirective<T>,
-    ctx: unknown
-  ): ctx is { $implicit: T; index: number } {
+  static ngTemplateContextGuard<T>(dir: TypedImplicitItemTemplateDirective<T>, ctx: unknown): ctx is { $implicit: T; index: number } {
     return true;
   }
 }

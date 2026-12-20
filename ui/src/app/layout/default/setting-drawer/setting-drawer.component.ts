@@ -12,7 +12,6 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { SettingInterface, StyleTheme, StyleThemeInterface, ThemeService } from '@store/common-store/theme.service';
 import { fnFormatToHump } from '@utils/tools';
 
-
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzConfigService } from 'ng-zorro-antd/core/config';
 import { NzDividerModule } from 'ng-zorro-antd/divider';

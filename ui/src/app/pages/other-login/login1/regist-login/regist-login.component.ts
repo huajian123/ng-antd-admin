@@ -21,7 +21,19 @@ import { NzInputModule } from 'ng-zorro-antd/input';
   templateUrl: './regist-login.component.html',
   styleUrl: './regist-login.component.less',
 
-  imports: [FormsModule, NzFormModule, ReactiveFormsModule, NzGridModule, NzInputModule, NzButtonModule, NzWaveModule, PasswordStrengthMeterComponent, NzIconModule, NzCheckboxModule, ReactiveFormControlErrorTemplateDirective]
+  imports: [
+    FormsModule,
+    NzFormModule,
+    ReactiveFormsModule,
+    NzGridModule,
+    NzInputModule,
+    NzButtonModule,
+    NzWaveModule,
+    PasswordStrengthMeterComponent,
+    NzIconModule,
+    NzCheckboxModule,
+    ReactiveFormControlErrorTemplateDirective
+  ]
 })
 export class RegistLoginComponent implements OnInit {
   validateForm!: FormGroup;

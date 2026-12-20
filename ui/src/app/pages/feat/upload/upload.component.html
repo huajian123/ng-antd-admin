@@ -54,7 +54,7 @@
   </nz-card>
 </div>
 
-<ng-template #combineTpl let-control appReactiveFormControlError>
+<ng-template #combineTpl appReactiveFormControlError let-control>
   @if (control.hasError('message')) {
     {{ control.errors.message }}
   }

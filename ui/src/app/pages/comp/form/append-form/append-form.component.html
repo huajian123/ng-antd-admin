@@ -41,7 +41,7 @@
       <span>新增但是不触发valueChange(查看控制台)</span>
     </button>
 
-    <ng-template #combineTpl let-control appReactiveFormControlError>
+    <ng-template #combineTpl appReactiveFormControlError let-control>
       @if (control.hasError('message')) {
         {{ control.errors.message }}
       }

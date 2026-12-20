@@ -45,7 +45,7 @@
   </div>
 </div>
 
-  <ng-template #combineTpl let-control appReactiveFormControlError>
+<ng-template #combineTpl appReactiveFormControlError let-control>
   @if (control.hasError('required')) {
     {{ 'lockScreen.passwordRequired' | translate }}
   }
